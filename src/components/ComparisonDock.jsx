@@ -6,7 +6,13 @@ function ComparisonDock() {
   const { selectedIds, maxProperties } = useComparison();
   const location = useLocation();
 
-  if (selectedIds.length < 2 || location.pathname === "/compare") return null;
+  if (
+    selectedIds.length < 2 ||
+    location.pathname === "/compare" ||
+    ["/login", "/register", "/forgot-password"].includes(location.pathname)
+  ) {
+    return null;
+  }
 
   return (
     <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">

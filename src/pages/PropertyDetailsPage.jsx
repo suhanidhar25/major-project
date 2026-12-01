@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  ArrowLeft,
   Bath,
   BedDouble,
   Check,
@@ -50,25 +49,6 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
 
   return (
     <div className="min-h-screen bg-[#fafaf8]">
-      <header className="sticky top-0 z-40 border-b border-[#eae9e4] bg-[#fafaf8]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10 lg:px-16">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#193c32] font-display text-xl text-[#e7c995]">
-              H
-            </span>
-            <span className="text-xl font-bold tracking-tight text-[#193c32]">
-              HomeValue<span className="text-[#bd9860]">.</span>
-            </span>
-          </Link>
-          <Link
-            to="/#properties"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#193c32] transition hover:text-[#b18b52]"
-          >
-            <ArrowLeft size={16} /> Back to properties
-          </Link>
-        </div>
-      </header>
-
       <main className="mx-auto max-w-[1280px] px-5 py-8 md:px-10 md:py-12">
         <div className="grid gap-3 md:grid-cols-[1.7fr_1fr]">
           <div className="relative min-h-[300px] overflow-hidden rounded-2xl bg-[#e8ebe5] md:min-h-[500px]">
