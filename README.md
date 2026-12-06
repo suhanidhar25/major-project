@@ -1,16 +1,27 @@
-# React + Vite
+# HomeValue
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+HomeValue is a React + Vite property discovery, comparison and price prediction
+prototype.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Use `npm run build` to create a production build and `npm run lint` to run
+Oxlint.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Demo authentication
 
-## Expanding the Oxlint configuration
+Registration and login are frontend-only demos implemented in
+`src/services/authService.js`. Demo account records are stored in browser
+`localStorage`; passwords are PBKDF2/SHA-256 hashed with a per-user salt, and
+sessions contain only the profile fields used by the interface. “Forgot
+password” only shows a simulation confirmation—it does not send an email.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+This approach is **not production authentication**. Do not enter real
+credentials or use it to protect sensitive information. Replace the service
+with a Node.js/Express API, MySQL persistence, bcrypt password hashing and
+JWT-based authentication before deployment.
