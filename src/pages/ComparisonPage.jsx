@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, GitCompareArrows, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, GitCompareArrows, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PropertyComparisonTable from "../components/PropertyComparisonTable";
 import properties from "../data/properties";
@@ -14,25 +14,6 @@ function ComparisonPage() {
 
   return (
     <div className="min-h-screen bg-[#fafaf8] pb-20">
-      <header className="border-b border-[#eae9e4] bg-white">
-        <div className="mx-auto flex min-h-[76px] max-w-[1440px] items-center justify-between gap-4 px-5 py-3 md:px-10 lg:px-16">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#193c32] font-display text-xl text-[#e7c995]">
-              H
-            </span>
-            <span className="text-xl font-bold tracking-tight text-[#193c32]">
-              HomeValue<span className="text-[#bd9860]">.</span>
-            </span>
-          </Link>
-          <Link
-            to="/#properties"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#193c32] transition hover:text-[#b18b52]"
-          >
-            <ArrowLeft size={16} /> Explore homes
-          </Link>
-        </div>
-      </header>
-
       <main className="mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14 lg:px-16">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>

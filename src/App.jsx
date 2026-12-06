@@ -1,124 +1,53 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Building2,
   Check,
   MapPin,
-  Menu,
   Search,
   ShieldCheck,
   Sparkles,
   TrendingUp,
-  X,
 } from "lucide-react";
-import { Link, Routes, Route } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import PropertyExplorer from "./components/PropertyExplorer";
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import PropertyDetailsPage from "./pages/PropertyDetailsPage";
 import ComparisonPage from "./pages/ComparisonPage";
+import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import ComparisonDock from "./components/ComparisonDock";
 import ComparisonProvider from "./context/ComparisonProvider";
+import properties from "./data/properties";
+import AuthProvider from "./context/AuthContext";
 import useComparison from "./context/useComparison";
 
-function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { selectedIds, maxProperties } = useComparison();
-  const compareControl =
-    selectedIds.length >= 2 ? (
-      <Link
-        to="/compare"
-        className="rounded-full border border-[#dce3dc] px-4 py-2.5 text-xs font-semibold text-[#193c32] transition hover:border-[#193c32] hover:bg-[#edf0eb]"
-      >
-        Compare <span className="ml-1 text-[#a17c46]">{selectedIds.length}</span>
-      </Link>
-    ) : (
-      <button
-        type="button"
-        disabled
-        className="cursor-not-allowed rounded-full border border-[#e6e8e2] px-4 py-2.5 text-xs font-semibold text-[#98a198]"
-      >
-        Compare {selectedIds.length}/{maxProperties}
-      </button>
+const SAVED_PROPERTIES_KEY = "homevalue-saved-properties";
+const RECENTLY_VIEWED_KEY = "homevalue-recently-viewed";
+const validPropertyIds = new Set(properties.map((property) => property.id));
+
+function readPropertyIds(key, limit = properties.length) {
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (!stored) return [];
+    const parsed = JSON.parse(stored);
+    if (!Array.isArray(parsed)) {
+      console.error(`Saved HomeValue data for "${key}" is not an array.`);
+      return [];
+    }
+    return [...new Set(parsed.filter((id) => validPropertyIds.has(id)))].slice(
+      0,
+      limit,
     );
-
-  const links = [
-    ["Home", "/#home"],
-    ["Explore Properties", "/#properties"],
-    ["About Us", "/#about"],
-    ["Price Predictor", "/#predictor"],
-  ];
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-[#eae9e4] bg-[#fafaf8]/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10 lg:px-16">
-        <a href="/#home" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#193c32] text-[#e7c995]">
-            <Building2 size={21} />
-          </div>
-          <div>
-            <span className="block text-xl font-bold tracking-tight text-[#193c32]">
-              HomeValue<span className="text-[#bd9860]">.</span>
-            </span>
-            <span className="text-[9px] font-semibold uppercase tracking-[2.5px] text-[#89938c]">
-              Find your place
-            </span>
-          </div>
-        </a>
-
-        <nav className="hidden items-center gap-9 lg:flex">
-          {links.map(([label, href], index) => (
-            <a
-              key={label}
-              href={href}
-              className={`text-[13px] font-medium transition hover:text-[#b18b52] ${
-                index === 0 ? "text-[#193c32]" : "text-[#737d76]"
-              }`}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
-          {compareControl}
-          <button className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#193c32] transition hover:bg-[#edf0eb]">
-            Log in
-          </button>
-          <button className="rounded-full bg-[#193c32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#285447]">
-            Get Started <ArrowUpRight className="ml-1 inline" size={15} />
-          </button>
-        </div>
-
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="rounded-lg p-2 text-[#193c32] lg:hidden"
-          aria-label="Toggle navigation"
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {menuOpen && (
-        <div className="border-t border-[#eae9e4] bg-[#fafaf8] px-6 py-5 lg:hidden">
-          {links.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className="block border-b border-[#eeede8] py-3 text-sm font-medium text-[#193c32]"
-            >
-              {label}
-            </a>
-          ))}
-          <div className="mt-4">{compareControl}</div>
-          <button className="mt-4 w-full rounded-full bg-[#193c32] py-3 text-sm font-semibold text-white">
-            Get Started
-          </button>
-        </div>
-      )}
-    </header>
-  );
+  } catch (error) {
+    console.error(`Could not restore HomeValue data for "${key}".`, error);
+    return [];
+  }
 }
 
 function HomePage({ savedProperties, toggleSaved }) {
@@ -135,8 +64,6 @@ function HomePage({ savedProperties, toggleSaved }) {
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#fafaf8]">
-      <Navbar />
-
       {/* HERO */}
       <section id="home" className="relative">
         <div className="relative min-h-[620px] overflow-hidden bg-[#193c32] md:min-h-[660px]">
@@ -429,7 +356,48 @@ function HomePage({ savedProperties, toggleSaved }) {
 }
 
 function AppRoutes() {
-  const [savedProperties, setSavedProperties] = useState([]);
+  const location = useLocation();
+  const [savedProperties, setSavedProperties] = useState(() =>
+    readPropertyIds(SAVED_PROPERTIES_KEY),
+  );
+  const [recentViewedIds, setRecentViewedIds] = useState(() =>
+    readPropertyIds(RECENTLY_VIEWED_KEY, 5),
+  );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        SAVED_PROPERTIES_KEY,
+        JSON.stringify(savedProperties),
+      );
+    } catch (error) {
+      console.error("Could not save your HomeValue wishlist.", error);
+    }
+  }, [savedProperties]);
+
+  const match = location.pathname.match(/^\/properties\/(\d+)$/);
+  const currentPropertyId = match ? Number(match[1]) : null;
+  if (
+    currentPropertyId &&
+    validPropertyIds.has(currentPropertyId) &&
+    recentViewedIds[0] !== currentPropertyId
+  ) {
+    setRecentViewedIds((current) => [
+      currentPropertyId,
+      ...current.filter((id) => id !== currentPropertyId),
+    ].slice(0, 5));
+  }
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        RECENTLY_VIEWED_KEY,
+        JSON.stringify(recentViewedIds),
+      );
+    } catch (error) {
+      console.error("Could not save your recently viewed properties.", error);
+    }
+  }, [recentViewedIds]);
 
   const toggleSaved = (id) => {
     setSavedProperties((current) =>
@@ -445,9 +413,14 @@ function AppRoutes() {
       onSave={toggleSaved}
     />
   );
+  const showNavbar = !["/login", "/register", "/forgot-password"].includes(
+    location.pathname,
+  );
+  const { selectedIds } = useComparison();
 
   return (
     <>
+      {showNavbar && <Navbar />}
       <Routes>
         <Route
           path="/"
@@ -460,7 +433,48 @@ function AppRoutes() {
         />
         <Route path="/properties/:propertyId" element={detailsPage} />
         <Route path="/compare" element={<ComparisonPage />} />
-        <Route path="*" element={detailsPage} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard
+                savedProperties={savedProperties}
+                onSave={toggleSaved}
+                recentViewed={recentViewedIds
+                  .map((id) => properties.find((property) => property.id === id))
+                  .filter(Boolean)}
+                selectedProperties={selectedIds
+                  .map((id) => properties.find((property) => property.id === id))
+                  .filter(Boolean)}
+              />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <PublicOnlyRoute>
+              <Login />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicOnlyRoute>
+              <Register />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <PublicOnlyRoute>
+              <ForgotPassword />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ComparisonDock />
     </>
@@ -470,7 +484,9 @@ function AppRoutes() {
 function App() {
   return (
     <ComparisonProvider>
-      <AppRoutes />
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </ComparisonProvider>
   );
 }
