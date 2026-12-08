@@ -52,7 +52,7 @@ function ForgotPassword() {
           <p className="mt-2 text-sm leading-6 text-[#657269]">{message}</p>
           <Link
             to="/login"
-            className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#193c32] hover:text-[#a17c46]"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#0F3D3A] hover:text-[#0F3D3A]"
           >
             <ArrowLeft size={15} /> Return to login
           </Link>
@@ -77,7 +77,7 @@ function ForgotPassword() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#193c32] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#285447] disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F3D3A] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#1A504A] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting && <LoaderCircle size={17} className="animate-spin" />}
               {submitting ? "Preparing demo…" : "Send reset link"}
@@ -85,7 +85,7 @@ function ForgotPassword() {
           </form>
           <Link
             to="/login"
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#77847b] transition hover:text-[#193c32]"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#77847b] transition hover:text-[#0F3D3A]"
           >
             <ArrowLeft size={15} /> Return to login
           </Link>

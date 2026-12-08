@@ -68,7 +68,7 @@ function Register() {
       type="button"
       onClick={toggle}
       aria-label={visible ? `Hide ${label}` : `Show ${label}`}
-      className="rounded p-1 text-[#89938c] transition hover:text-[#193c32]"
+      className="rounded p-1 text-[#89938c] transition hover:text-[#0F3D3A]"
     >
       {visible ? <EyeOff size={17} /> : <Eye size={17} />}
     </button>
@@ -168,7 +168,7 @@ function Register() {
               checked={form.terms}
               onChange={updateForm}
               aria-invalid={Boolean(errors.terms)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#193c32]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0F3D3A]"
             />
             <span>I agree to the Terms and Conditions and Privacy Policy.</span>
           </label>
@@ -182,7 +182,7 @@ function Register() {
         <button
           type="submit"
           disabled={submitting || success}
-          className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#193c32] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#285447] disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F3D3A] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#1A504A] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting && <LoaderCircle size={17} className="animate-spin" />}
           {submitting ? "Creating account…" : "Create account"}
@@ -191,7 +191,7 @@ function Register() {
 
       <p className="mt-6 text-center text-sm text-[#77847b]">
         Already have an account?{" "}
-        <Link to="/login" className="font-bold text-[#193c32] hover:text-[#a17c46]">
+        <Link to="/login" className="font-bold text-[#0F3D3A] hover:text-[#0F3D3A]">
           Log in
         </Link>
       </p>

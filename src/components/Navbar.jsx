@@ -48,9 +48,9 @@ useEffect(() => {
     selectedIds.length >= 2 ? (
       <Link
         to="/compare"
-        className="rounded-full border border-[#dce3dc] px-4 py-2.5 text-xs font-semibold text-[#193c32] transition hover:border-[#193c32] hover:bg-[#edf0eb]"
+        className="rounded-full border border-[#dce3dc] px-4 py-2.5 text-xs font-semibold text-[#0F3D3A] transition hover:border-[#0F3D3A] hover:bg-[#edf0eb]"
       >
-        Compare <span className="ml-1 text-[#a17c46]">{selectedIds.length}</span>
+        Compare <span className="ml-1 text-[#0F3D3A]">{selectedIds.length}</span>
       </Link>
     ) : (
       <span className="rounded-full border border-[#e6e8e2] px-4 py-2.5 text-xs font-semibold text-[#98a198]">
@@ -70,21 +70,21 @@ useEffect(() => {
       <Link
         to="/dashboard"
         onClick={closeMenus}
-        className="flex items-center gap-3 px-4 py-3 text-sm text-[#536258] transition hover:bg-[#f4f5f1] hover:text-[#193c32]"
+        className="flex items-center gap-3 px-4 py-3 text-sm text-[#536258] transition hover:bg-[#f4f5f1] hover:text-[#0F3D3A]"
       >
         <LayoutDashboard size={16} /> My Dashboard
       </Link>
       <Link
         to="/dashboard#saved"
         onClick={closeMenus}
-        className="flex items-center gap-3 px-4 py-3 text-sm text-[#536258] transition hover:bg-[#f4f5f1] hover:text-[#193c32]"
+        className="flex items-center gap-3 px-4 py-3 text-sm text-[#536258] transition hover:bg-[#f4f5f1] hover:text-[#0F3D3A]"
       >
         <Heart size={16} /> Saved Properties
       </Link>
       <Link
         to="/compare"
         onClick={closeMenus}
-        className="flex items-center gap-3 px-4 py-3 text-sm text-[#536258] transition hover:bg-[#f4f5f1] hover:text-[#193c32]"
+        className="flex items-center gap-3 px-4 py-3 text-sm text-[#536258] transition hover:bg-[#f4f5f1] hover:text-[#0F3D3A]"
       >
         <GitCompareArrows size={16} /> My Comparisons
       </Link>
@@ -99,15 +99,15 @@ useEffect(() => {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#eae9e4] bg-[#fafaf8]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#eae9e4] bg-[#FEFFC9]/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10 lg:px-16">
         <Link to="/#home" onClick={closeMenus} className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#193c32] text-[#e7c995]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F3D3A] text-[#e7c995]">
             <Building2 size={21} />
           </span>
           <span>
-            <span className="block text-xl font-bold tracking-tight text-[#193c32]">
-              HomeValue<span className="text-[#bd9860]">.</span>
+            <span className="block text-xl font-bold tracking-tight text-[#0F3D3A]">
+              HomeValue<span className="text-[#0F3D3A]">.</span>
             </span>
             <span className="block text-[9px] font-semibold uppercase tracking-[2.5px] text-[#89938c]">
               Find your place
@@ -121,8 +121,8 @@ useEffect(() => {
               key={label}
               to={href}
               onClick={closeMenus}
-              className={`text-[13px] font-medium transition hover:text-[#b18b52] ${
-                index === 0 ? "text-[#193c32]" : "text-[#737d76]"
+              className={`text-[13px] font-medium transition hover:text-[#0F3D3A] ${
+                index === 0 ? "text-[#0F3D3A]" : "text-[#737d76]"
               }`}
             >
               {label}
@@ -141,7 +141,7 @@ useEffect(() => {
                 aria-haspopup="menu"
                 className="flex items-center gap-2 rounded-full border border-[#e6e8e2] bg-white py-1.5 pl-1.5 pr-3 text-left transition hover:border-[#b8c5b9]"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#193c32] text-xs font-bold text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0F3D3A] text-xs font-bold text-white">
                   {user.name
                     .split(/\s+/)
                     .map((part) => part[0])
@@ -149,7 +149,7 @@ useEffect(() => {
                     .slice(0, 2)
                     .toUpperCase()}
                 </span>
-                <span className="max-w-28 truncate text-xs font-semibold text-[#193c32]">
+                <span className="max-w-28 truncate text-xs font-semibold text-[#0F3D3A]">
                   {user.name}
                 </span>
                 <ChevronDown size={14} className="text-[#77847b]" />
@@ -167,13 +167,13 @@ useEffect(() => {
             <>
               <Link
                 to="/login"
-                className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#193c32] transition hover:bg-[#edf0eb]"
+                className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#0F3D3A] transition hover:bg-[#edf0eb]"
               >
                 Log in
               </Link>
               <Link
                 to="/register"
-                className="rounded-full bg-[#193c32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#285447]"
+                className="rounded-full bg-[#0F3D3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1A504A]"
               >
                 Get Started <ArrowUpRight className="ml-1 inline" size={15} />
               </Link>
@@ -184,7 +184,7 @@ useEffect(() => {
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          className="rounded-lg p-2 text-[#193c32] lg:hidden"
+          className="rounded-lg p-2 text-[#0F3D3A] lg:hidden"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
         >
@@ -193,14 +193,14 @@ useEffect(() => {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#eae9e4] bg-[#fafaf8] px-6 py-5 lg:hidden">
+        <div className="border-t border-[#eae9e4] bg-[#FEFFC9] px-6 py-5 lg:hidden">
           <nav aria-label="Mobile navigation">
             {links.map(([label, href]) => (
               <Link
                 key={label}
                 to={href}
                 onClick={closeMenus}
-                className="block border-b border-[#eeede8] py-3 text-sm font-medium text-[#193c32]"
+                className="block border-b border-[#eeede8] py-3 text-sm font-medium text-[#0F3D3A]"
               >
                 {label}
               </Link>
@@ -209,7 +209,7 @@ useEffect(() => {
           <div className="mt-4 flex flex-wrap items-center gap-3">{compareControl}</div>
           {user ? (
             <div className="mt-4 overflow-hidden rounded-xl border border-[#e8ebe5] bg-white">
-              <div className="border-b border-[#eeefeb] px-4 py-3 text-sm font-semibold text-[#193c32]">
+              <div className="border-b border-[#eeefeb] px-4 py-3 text-sm font-semibold text-[#0F3D3A]">
                 Signed in as {user.name}
               </div>
               {accountLinks}
@@ -218,13 +218,13 @@ useEffect(() => {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Link
                 to="/login"
-                className="rounded-full border border-[#dce3dc] py-3 text-center text-sm font-semibold text-[#193c32]"
+                className="rounded-full border border-[#dce3dc] py-3 text-center text-sm font-semibold text-[#0F3D3A]"
               >
                 Log in
               </Link>
               <Link
                 to="/register"
-                className="rounded-full bg-[#193c32] py-3 text-center text-sm font-semibold text-white"
+                className="rounded-full bg-[#0F3D3A] py-3 text-center text-sm font-semibold text-white"
               >
                 Get Started
               </Link>

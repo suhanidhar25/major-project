@@ -25,7 +25,7 @@ function AuthField({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy || undefined}
           {...inputProps}
-          className={`w-full rounded-xl border bg-white px-4 py-3.5 text-sm text-[#193c32] outline-none transition placeholder:text-[#a6aea7] focus:border-[#193c32] focus:ring-4 focus:ring-[#193c32]/[0.07] ${
+          className={`w-full rounded-xl border bg-white px-4 py-3.5 text-sm text-[#0F3D3A] outline-none transition placeholder:text-[#a6aea7] focus:border-[#0F3D3A] focus:ring-4 focus:ring-[#0F3D3A]/[0.07] ${
             error ? "border-[#bd6659]" : "border-[#e3e7e0]"
           } ${action ? "pr-12" : ""}`}
         />

@@ -18,10 +18,10 @@ function ComparisonDock() {
     <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
       <Link
         to="/compare"
-        className="flex w-full max-w-[500px] items-center justify-between gap-5 rounded-2xl bg-[#193c32] px-5 py-4 text-white shadow-[0_16px_45px_rgba(16,39,31,0.28)] transition hover:-translate-y-0.5 hover:bg-[#285447]"
+        className="flex w-full max-w-[500px] items-center justify-between gap-5 rounded-2xl bg-[#0F3D3A] px-5 py-4 text-white shadow-[0_16px_45px_rgba(16,39,31,0.28)] transition hover:-translate-y-0.5 hover:bg-[#1A504A]"
       >
         <span className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#e3c38e]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FEFFC9]">
             <GitCompareArrows size={19} />
           </span>
           <span>
@@ -31,7 +31,7 @@ function ComparisonDock() {
             </span>
           </span>
         </span>
-        <ArrowRight size={19} className="shrink-0 text-[#e3c38e]" />
+        <ArrowRight size={19} className="shrink-0 text-[#FEFFC9]" />
       </Link>
     </div>
   );

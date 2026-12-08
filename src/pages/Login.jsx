@@ -53,7 +53,7 @@ function Login() {
       type="button"
       onClick={() => setShowPassword((visible) => !visible)}
       aria-label={showPassword ? "Hide password" : "Show password"}
-      className="rounded p-1 text-[#89938c] transition hover:text-[#193c32]"
+      className="rounded p-1 text-[#89938c] transition hover:text-[#0F3D3A]"
     >
       {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
     </button>
@@ -105,13 +105,13 @@ function Login() {
               name="rememberMe"
               checked={form.rememberMe}
               onChange={updateForm}
-              className="h-4 w-4 accent-[#193c32]"
+              className="h-4 w-4 accent-[#0F3D3A]"
             />
             Remember me
           </label>
           <Link
             to="/forgot-password"
-            className="text-xs font-semibold text-[#a17c46] transition hover:text-[#193c32]"
+            className="text-xs font-semibold text-[#0F3D3A] transition hover:text-[#0F3D3A]"
           >
             Forgot password?
           </Link>
@@ -120,7 +120,7 @@ function Login() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#193c32] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#285447] disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F3D3A] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#1A504A] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting && <LoaderCircle size={17} className="animate-spin" />}
           {submitting ? "Logging in…" : "Log in"}
@@ -129,7 +129,7 @@ function Login() {
 
       <p className="mt-6 text-center text-sm text-[#77847b]">
         New to HomeValue?{" "}
-        <Link to="/register" className="font-bold text-[#193c32] hover:text-[#a17c46]">
+        <Link to="/register" className="font-bold text-[#0F3D3A] hover:text-[#0F3D3A]">
           Create an account
         </Link>
       </p>

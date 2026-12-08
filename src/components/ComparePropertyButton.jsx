@@ -21,10 +21,10 @@ function ComparePropertyButton({ propertyId, className = "" }) {
       }
       className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-xs font-semibold transition ${
         isSelected
-          ? "border-[#193c32] bg-[#edf1eb] text-[#193c32]"
+          ? "border-[#0F3D3A] bg-[#0F3D3A] text-white"
           : isFull
             ? "cursor-not-allowed border-[#e6e8e2] bg-[#f5f6f2] text-[#a2aaa3]"
-            : "border-[#dce3dc] text-[#536258] hover:border-[#193c32] hover:text-[#193c32]"
+            : "border-[#FEFFC9] text-[#FEFFC9] hover:border-[#0F3D3A] hover:bg-[#0F3D3A] hover:text-white"
       } ${className}`}
     >
       <ArrowLeftRight size={14} />

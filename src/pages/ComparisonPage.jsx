@@ -13,14 +13,14 @@ function ComparisonPage() {
   const hasEnoughProperties = selectedProperties.length >= 2;
 
   return (
-    <div className="min-h-screen bg-[#fafaf8] pb-20">
+    <div className="min-h-screen bg-[#FEFFC9] pb-20">
       <main className="mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14 lg:px-16">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[2.4px] text-[#b18b52]">
+            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[2.4px] text-[#0F3D3A]">
               <GitCompareArrows size={14} /> Your shortlist
             </p>
-            <h1 className="mt-3 font-display text-4xl font-medium text-[#193c32] md:text-5xl">
+            <h1 className="mt-3 font-display text-4xl font-medium text-[#0F3D3A] md:text-5xl">
               Compare properties
             </h1>
             <p className="mt-3 max-w-[580px] text-sm leading-6 text-[#77847b]">
@@ -32,7 +32,7 @@ function ComparisonPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/#properties"
-              className="inline-flex items-center gap-2 rounded-full bg-[#193c32] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#285447]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F3D3A] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#1A504A]"
             >
               <Plus size={15} /> Add more properties
             </Link>
@@ -40,7 +40,7 @@ function ComparisonPage() {
               type="button"
               onClick={clearComparison}
               disabled={selectedProperties.length === 0}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e1e5de] px-5 py-3 text-xs font-semibold text-[#69756c] transition hover:border-[#b18b52] hover:text-[#193c32] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-full border border-[#e1e5de] px-5 py-3 text-xs font-semibold text-[#69756c] transition hover:border-[#0F3D3A] hover:text-[#0F3D3A] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 size={14} /> Clear comparison
             </button>
@@ -52,13 +52,13 @@ function ComparisonPage() {
           aria-live="polite"
         >
           <p className="text-sm text-[#536258]">
-            <span className="font-bold text-[#193c32]">{selectedProperties.length}</span>{" "}
+            <span className="font-bold text-[#0F3D3A]">{selectedProperties.length}</span>{" "}
             of {maxProperties} properties selected
           </p>
           {hasEnoughProperties ? (
             <a
               href="#comparison"
-              className="inline-flex items-center gap-2 rounded-full bg-[#edf1eb] px-4 py-2.5 text-xs font-bold text-[#193c32] transition hover:bg-[#e3e9e1]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FEFFC9] px-4 py-2.5 text-xs font-bold text-[#0F3D3A] transition hover:bg-[#e3e9e1]"
             >
               Compare {selectedProperties.length} properties <ArrowRight size={14} />
             </a>
@@ -74,10 +74,10 @@ function ComparisonPage() {
 
         {selectedProperties.length === 0 ? (
           <div className="mt-8 rounded-3xl border border-dashed border-[#d9ded7] bg-white px-6 py-16 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#edf1eb] text-[#193c32]">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FEFFC9] text-[#0F3D3A]">
               <GitCompareArrows size={24} />
             </span>
-            <h2 className="mt-5 font-display text-2xl text-[#193c32]">
+            <h2 className="mt-5 font-display text-2xl text-[#0F3D3A]">
               Your comparison is ready to build
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#89938c]">
@@ -86,7 +86,7 @@ function ComparisonPage() {
             </p>
             <Link
               to="/#properties"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#193c32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#285447]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0F3D3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1A504A]"
             >
               Explore properties <ArrowRight size={16} />
             </Link>
@@ -99,10 +99,10 @@ function ComparisonPage() {
               className="h-48 w-full rounded-xl object-cover sm:h-40"
             />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[1.8px] text-[#b18b52]">
+              <p className="text-[10px] font-bold uppercase tracking-[1.8px] text-[#0F3D3A]">
                 Added to comparison
               </p>
-              <h2 className="mt-2 font-display text-2xl text-[#193c32]">
+              <h2 className="mt-2 font-display text-2xl text-[#0F3D3A]">
                 {selectedProperties[0].name}
               </h2>
               <p className="mt-2 text-sm text-[#77847b]">
@@ -111,20 +111,20 @@ function ComparisonPage() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   to={`/properties/${selectedProperties[0].id}`}
-                  className="rounded-full bg-[#193c32] px-5 py-2.5 text-xs font-semibold text-white"
+                  className="rounded-full bg-[#0F3D3A] px-5 py-2.5 text-xs font-semibold text-white"
                 >
                   View details
                 </Link>
                 <button
                   type="button"
                   onClick={() => removeProperty(selectedProperties[0].id)}
-                  className="rounded-full border border-[#e1e5de] px-5 py-2.5 text-xs font-semibold text-[#69756c] hover:border-[#b18b52]"
+                  className="rounded-full border border-[#e1e5de] px-5 py-2.5 text-xs font-semibold text-[#69756c] hover:border-[#0F3D3A]"
                 >
                   Remove
                 </button>
                 <Link
                   to="/#properties"
-                  className="rounded-full border border-[#e1e5de] px-5 py-2.5 text-xs font-semibold text-[#193c32] hover:border-[#193c32]"
+                  className="rounded-full border border-[#e1e5de] px-5 py-2.5 text-xs font-semibold text-[#0F3D3A] hover:border-[#0F3D3A]"
                 >
                   Add another property
                 </Link>

@@ -4,9 +4,12 @@
 @import "tailwindcss";
 
 :root {
+  --green: #0F3D3A;
+  --cream: #FEFFC9;
+  --warm-white: #FEFFC9;
   font-family: 'DM Sans', sans-serif;
-  color: #17231f;
-  background: #fafaf8;
+  color: var(--green);
+  background: var(--warm-white);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
@@ -26,8 +29,8 @@ button, a {
 }
 
 ::selection {
-  background: #d9b77a;
-  color: #17231f;
+  background: var(--cream);
+  color: var(--green);
 }
 
 .font-display {
@@ -37,9 +40,9 @@ button, a {
 .hero-overlay {
   background: linear-gradient(
     90deg,
-    rgba(12, 25, 21, 0.82) 0%,
-    rgba(12, 25, 21, 0.58) 48%,
-    rgba(12, 25, 21, 0.12) 100%
+    rgba(15, 61, 58, 0.82) 0%,
+    rgba(15, 61, 58, 0.66) 48%,
+    rgba(15, 61, 58, 0.12) 100%
   );
 }
 

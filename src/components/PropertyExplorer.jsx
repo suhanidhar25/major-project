@@ -98,24 +98,18 @@ function PropertyExplorer({
   return (
     <section
       id="properties"
-      className="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-20 md:px-10 md:py-28 lg:px-16"
+      className="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-14 md:px-10 md:py-16 lg:px-16"
     >
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[2.5px] text-[#b18b52]">
-            Handpicked for you
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-medium text-[#193c32] md:text-5xl">
-            Explore properties
+          <h2 className="font-display text-3xl font-medium text-[#0F3D3A] md:text-[34px]">
+            Curated Portfolio
           </h2>
-          <p className="mt-3 max-w-[480px] text-sm leading-6 text-[#858e87]">
-            Find a space that matches your lifestyle, your plans and your budget.
-          </p>
         </div>
         <button
           type="button"
           onClick={clearAll}
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#193c32] transition hover:text-[#b18b52]"
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#0F3D3A] transition hover:text-[#0F3D3A]"
         >
           View all properties <ArrowRight size={16} />
         </button>
@@ -131,8 +125,8 @@ function PropertyExplorer({
               aria-pressed={activeCategory === category}
               className={`rounded-full px-5 py-2.5 text-xs font-semibold transition ${
                 activeCategory === category
-                  ? "bg-[#193c32] text-white"
-                  : "border border-[#e6e8e2] bg-white text-[#7d887f] hover:border-[#193c32] hover:text-[#193c32]"
+                  ? "bg-[#0F3D3A] text-white"
+                  : "border border-[#e6e8e2] bg-white text-[#7d887f] hover:border-[#0F3D3A] hover:text-[#0F3D3A]"
               }`}
             >
               {category}
@@ -146,8 +140,8 @@ function PropertyExplorer({
           aria-controls="advanced-filters"
           className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-semibold transition ${
             filtersOpen
-              ? "border-[#193c32] bg-[#193c32] text-white"
-              : "border-[#e6e8e2] bg-white text-[#536258] hover:border-[#193c32]"
+              ? "border-[#0F3D3A] bg-[#0F3D3A] text-white"
+              : "border-[#e6e8e2] bg-white text-[#536258] hover:border-[#0F3D3A]"
           }`}
         >
           <SlidersHorizontal size={15} />
@@ -168,7 +162,7 @@ function PropertyExplorer({
               value={filters.minimum}
               onChange={(event) => updateFilter("minimum", event.target.value)}
               placeholder="No minimum"
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             />
           </label>
           <label className="text-[11px] font-semibold text-[#536258]">
@@ -179,15 +173,15 @@ function PropertyExplorer({
               value={filters.maximum}
               onChange={(event) => updateFilter("maximum", event.target.value)}
               placeholder="No maximum"
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             />
           </label>
           <label className="text-[11px] font-semibold text-[#536258]">
-            Bedrooms
+            Configuration
             <select
               value={filters.bedrooms}
               onChange={(event) => updateFilter("bedrooms", event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             >
               {bedroomOptions.map((option) => (
                 <option key={option} value={option}>
@@ -201,7 +195,7 @@ function PropertyExplorer({
             <select
               value={filters.bathrooms}
               onChange={(event) => updateFilter("bathrooms", event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             >
               {bedroomOptions.map((option) => (
                 <option key={option} value={option}>
@@ -215,7 +209,7 @@ function PropertyExplorer({
             <select
               value={filters.type}
               onChange={(event) => updateFilter("type", event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             >
               {types.map((type) => (
                 <option key={type} value={type}>
@@ -231,7 +225,7 @@ function PropertyExplorer({
               value={filters.location}
               onChange={(event) => updateFilter("location", event.target.value)}
               placeholder="City or neighbourhood"
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             />
           </label>
           <label className="text-[11px] font-semibold text-[#536258]">
@@ -239,7 +233,7 @@ function PropertyExplorer({
             <select
               value={filters.sort}
               onChange={(event) => updateFilter("sort", event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#193c32] outline-none focus:border-[#193c32]"
+              className="mt-2 w-full rounded-xl border border-[#e6e8e2] bg-white px-3 py-2.5 text-sm font-normal text-[#0F3D3A] outline-none focus:border-[#0F3D3A]"
             >
               <option value="">Recommended</option>
               <option value="low">Low to High</option>
@@ -251,7 +245,7 @@ function PropertyExplorer({
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-b border-[#e9ebe5] pb-4">
         <p className="text-sm text-[#77847b]" aria-live="polite">
-          <span className="font-semibold text-[#193c32]">{filteredProperties.length}</span>{" "}
+          <span className="font-semibold text-[#0F3D3A]">{filteredProperties.length}</span>{" "}
           {filteredProperties.length === 1 ? "property" : "properties"} found
           {searchApplied && query.trim() && (
             <span> for “{query.trim()}”</span>
@@ -260,14 +254,14 @@ function PropertyExplorer({
         <button
           type="button"
           onClick={clearAll}
-          className="text-xs font-semibold text-[#a17c46] underline underline-offset-4 hover:text-[#193c32]"
+          className="text-xs font-semibold text-[#0F3D3A] underline underline-offset-4 hover:text-[#0F3D3A]"
         >
           Clear all filters
         </button>
       </div>
 
       {searchApplied && query.trim() && (
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#edf1eb] px-3 py-1.5 text-xs text-[#536258]">
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#FEFFC9] px-3 py-1.5 text-xs text-[#536258]">
           Search: {query.trim()}
           <button
             type="button"
@@ -297,7 +291,7 @@ function PropertyExplorer({
       ) : (
         <div className="mt-7 rounded-2xl border border-dashed border-[#d9ded7] bg-white px-6 py-16 text-center">
           <Search className="mx-auto text-[#a5afa6]" size={30} />
-          <h3 className="mt-4 font-display text-2xl text-[#193c32]">
+          <h3 className="mt-4 font-display text-2xl text-[#0F3D3A]">
             No properties match those filters
           </h3>
           <p className="mt-2 text-sm text-[#89938c]">
@@ -306,7 +300,7 @@ function PropertyExplorer({
           <button
             type="button"
             onClick={clearAll}
-            className="mt-5 rounded-full bg-[#193c32] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#285447]"
+            className="mt-5 rounded-full bg-[#0F3D3A] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1A504A]"
           >
             Clear all filters
           </button>

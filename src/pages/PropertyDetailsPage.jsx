@@ -13,9 +13,9 @@ import { Link, useParams } from "react-router-dom";
 import properties from "../data/properties";
 import ComparePropertyButton from "../components/ComparePropertyButton";
 import useComparison from "../context/useComparison";
+import { formatIndianCurrency } from "../utils/formatting";
 
-const formatPrice = (amount) =>
-  `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+const formatPrice = formatIndianCurrency;
 
 function PropertyDetailsPage({ savedProperties, onSave }) {
   const { propertyId } = useParams();
@@ -25,17 +25,17 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
 
   if (!property) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#fafaf8] px-5">
+      <main className="flex min-h-screen items-center justify-center bg-[#FEFFC9] px-5">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[2px] text-[#b18b52]">
+          <p className="text-xs font-bold uppercase tracking-[2px] text-[#0F3D3A]">
             Listing unavailable
           </p>
-          <h1 className="mt-3 font-display text-4xl text-[#193c32]">
+          <h1 className="mt-3 font-display text-4xl text-[#0F3D3A]">
             We couldn’t find that property
           </h1>
           <Link
             to="/#properties"
-            className="mt-6 inline-flex rounded-full bg-[#193c32] px-6 py-3 text-sm font-semibold text-white"
+            className="mt-6 inline-flex rounded-full bg-[#0F3D3A] px-6 py-3 text-sm font-semibold text-white"
           >
             Back to properties
           </Link>
@@ -48,7 +48,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
   const gallery = property.gallery || [property.image];
 
   return (
-    <div className="min-h-screen bg-[#fafaf8]">
+    <div className="min-h-screen bg-[#FEFFC9]">
       <main className="mx-auto max-w-[1280px] px-5 py-8 md:px-10 md:py-12">
         <div className="grid gap-3 md:grid-cols-[1.7fr_1fr]">
           <div className="relative min-h-[300px] overflow-hidden rounded-2xl bg-[#e8ebe5] md:min-h-[500px]">
@@ -57,7 +57,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
               alt={`${property.name} interior view ${activeImage + 1}`}
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <span className="absolute left-5 top-5 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[1.4px] text-[#193c32]">
+            <span className="absolute left-5 top-5 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[1.4px] text-[#0F3D3A]">
               {property.tag}
             </span>
           </div>
@@ -69,7 +69,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
                 onClick={() => setActiveImage(index + 1)}
                 aria-label={`View property image ${index + 2}`}
                 className={`group relative min-h-[145px] overflow-hidden rounded-2xl bg-[#e8ebe5] md:min-h-0 ${
-                  activeImage === index + 1 ? "ring-2 ring-[#b18b52]" : ""
+                  activeImage === index + 1 ? "ring-2 ring-[#0F3D3A]" : ""
                 }`}
               >
                 <img
@@ -84,20 +84,20 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
 
         <div className="mt-9 grid gap-10 lg:grid-cols-[1fr_350px]">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#b18b52]">
+            <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#0F3D3A]">
               {property.type}
             </p>
             <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="font-display text-4xl font-medium text-[#193c32] md:text-5xl">
+                <h1 className="font-display text-4xl font-medium text-[#0F3D3A] md:text-5xl">
                   {property.name}
                 </h1>
                 <p className="mt-3 flex items-center gap-2 text-sm text-[#77847b]">
-                  <MapPin size={16} className="text-[#b18b52]" />
+                  <MapPin size={16} className="text-[#0F3D3A]" />
                   {property.location} · {property.neighbourhood}
                 </p>
               </div>
-              <p className="text-2xl font-bold text-[#193c32]">
+              <p className="text-2xl font-bold text-[#0F3D3A]">
                 {formatPrice(property.price)}
               </p>
             </div>
@@ -107,7 +107,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
                 {
                   key: "bedrooms",
                   icon: <BedDouble size={18} />,
-                  label: `${property.beds} Bedrooms`,
+                  label: `${property.beds} BHK`,
                 },
                 {
                   key: "bathrooms",
@@ -117,7 +117,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
                 {
                   key: "area",
                   icon: <Ruler size={18} />,
-                  label: `${property.area.toLocaleString("en-IN")} sq.ft.`,
+                  label: `${property.area.toLocaleString("en-IN")} sq. ft.`,
                 },
               ].map(({ key, icon, label }) => (
                 <div key={key} className="flex flex-col items-center gap-2 text-center">
@@ -128,7 +128,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
             </div>
 
             <section className="mt-10">
-              <h2 className="font-display text-2xl text-[#193c32]">
+              <h2 className="font-display text-2xl text-[#0F3D3A]">
                 About this property
               </h2>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-[#77847b]">
@@ -137,14 +137,14 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
             </section>
 
             <section className="mt-10">
-              <h2 className="font-display text-2xl text-[#193c32]">Amenities</h2>
+              <h2 className="font-display text-2xl text-[#0F3D3A]">Amenities</h2>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {property.amenities.map((amenity) => (
                   <div
                     key={amenity}
                     className="flex items-center gap-3 rounded-xl border border-[#e8ebe5] bg-white p-4 text-sm text-[#536258]"
                   >
-                    <Check size={16} className="shrink-0 text-[#b18b52]" />
+                    <Check size={16} className="shrink-0 text-[#0F3D3A]" />
                     {amenity}
                   </div>
                 ))}
@@ -152,10 +152,10 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
             </section>
 
             <section className="mt-10 rounded-2xl border border-[#e8ebe5] bg-white p-6 md:p-8">
-              <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#b18b52]">
+              <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#0F3D3A]">
                 Compare homes
               </p>
-              <h2 className="mt-2 font-display text-2xl text-[#193c32]">
+              <h2 className="mt-2 font-display text-2xl text-[#0F3D3A]">
                 Keep your shortlist side by side
               </h2>
               <p className="mt-2 text-sm leading-6 text-[#77847b]">
@@ -167,7 +167,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
                 {selectedIds.length >= 2 && (
                   <Link
                     to="/compare"
-                    className="rounded-full bg-[#193c32] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#285447]"
+                    className="rounded-full bg-[#0F3D3A] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#1A504A]"
                   >
                     Compare {selectedIds.length} properties
                   </Link>
@@ -183,7 +183,7 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
 
           <aside className="h-fit rounded-2xl border border-[#e8ebe5] bg-white p-6 shadow-[0_12px_36px_rgba(30,50,40,0.06)] lg:sticky lg:top-24">
             <p className="text-xs font-semibold text-[#89938c]">Listed price</p>
-            <p className="mt-1 font-display text-3xl text-[#193c32]">
+            <p className="mt-1 font-display text-3xl text-[#0F3D3A]">
               {formatPrice(property.price)}
             </p>
             <div className="mt-6 grid gap-3">
@@ -193,28 +193,28 @@ function PropertyDetailsPage({ savedProperties, onSave }) {
                 aria-pressed={isSaved}
                 className={`flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold transition ${
                   isSaved
-                    ? "bg-[#edf1eb] text-[#193c32]"
-                    : "bg-[#193c32] text-white hover:bg-[#285447]"
+                    ? "bg-[#FEFFC9] text-[#0F3D3A]"
+                    : "bg-[#0F3D3A] text-white hover:bg-[#1A504A]"
                 }`}
               >
                 <Heart size={17} fill={isSaved ? "currentColor" : "none"} />
                 {isSaved ? "Saved to wishlist" : "Save property"}
               </button>
               <a
-                href="tel:+913300000000"
-                className="flex items-center justify-center gap-2 rounded-full border border-[#dce3dc] px-5 py-3.5 text-sm font-semibold text-[#193c32] transition hover:border-[#193c32]"
+                href="tel:+919876543210"
+                className="flex items-center justify-center gap-2 rounded-full border border-[#dce3dc] px-5 py-3.5 text-sm font-semibold text-[#0F3D3A] transition hover:border-[#0F3D3A]"
               >
                 <Phone size={16} /> Contact owner
               </a>
             </div>
             <div className="mt-6 border-t border-[#eef0eb] pt-5">
-              <p className="text-sm font-bold text-[#193c32]">Aarav Realty</p>
+              <p className="text-sm font-bold text-[#0F3D3A]">Aarav Realty</p>
               <p className="mt-1 text-xs leading-5 text-[#89938c]">
                 Property owner · Usually responds within a day
               </p>
               <a
                 href="mailto:owner@homevalue.example?subject=Property%20enquiry"
-                className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[#a17c46] hover:text-[#193c32]"
+                className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[#0F3D3A] hover:text-[#0F3D3A]"
               >
                 <Share2 size={14} /> Email owner
               </a>

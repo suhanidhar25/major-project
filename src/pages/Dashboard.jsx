@@ -11,9 +11,9 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import properties from "../data/properties";
 import useAuth from "../context/useAuth";
+import { formatIndianCurrency } from "../utils/formatting";
 
-const formatPrice = (amount) =>
-  `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+const formatPrice = formatIndianCurrency;
 
 function PropertyRow({ property, action }) {
   return (
@@ -24,12 +24,12 @@ function PropertyRow({ property, action }) {
         className="h-40 w-full rounded-xl object-cover sm:h-[104px] sm:w-36"
       />
       <div className="min-w-0 flex-1">
-        <p className="text-[9px] font-bold uppercase tracking-[1.7px] text-[#a17c46]">
+        <p className="text-[9px] font-bold uppercase tracking-[1.7px] text-[#0F3D3A]">
           {property.type}
         </p>
         <Link
           to={`/properties/${property.id}`}
-          className="mt-1 block truncate font-display text-xl text-[#193c32] hover:text-[#a17c46]"
+          className="mt-1 block truncate font-display text-xl text-[#0F3D3A] hover:text-[#0F3D3A]"
         >
           {property.name}
         </Link>
@@ -37,9 +37,9 @@ function PropertyRow({ property, action }) {
           <MapPin size={13} /> {property.location}
         </p>
         <div className="mt-2 flex items-center gap-3 text-[11px] text-[#77847b]">
-          <span className="font-bold text-[#193c32]">{formatPrice(property.price)}</span>
+          <span className="font-bold text-[#0F3D3A]">{formatPrice(property.price)}</span>
           <span className="flex items-center gap-1">
-            <BedDouble size={13} /> {property.beds} beds
+            <BedDouble size={13} /> {property.beds} BHK
           </span>
         </div>
       </div>
@@ -47,7 +47,7 @@ function PropertyRow({ property, action }) {
         {action}
         <Link
           to={`/properties/${property.id}`}
-          className="rounded-full border border-[#dce3dc] px-4 py-2 text-xs font-semibold text-[#193c32] transition hover:border-[#193c32]"
+          className="rounded-full border border-[#dce3dc] px-4 py-2 text-xs font-semibold text-[#0F3D3A] transition hover:border-[#0F3D3A]"
         >
           View
         </Link>
@@ -64,14 +64,14 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
     .filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-[#fafaf8] pb-20">
+    <main className="min-h-screen bg-[#FEFFC9] pb-20">
       <div className="mx-auto max-w-[1280px] px-5 py-9 md:px-10 md:py-12 lg:px-16">
-        <section className="relative overflow-hidden rounded-[28px] bg-[#193c32] px-6 py-9 text-white md:px-10 md:py-12">
+        <section className="relative overflow-hidden rounded-[28px] bg-[#0F3D3A] px-6 py-9 text-white md:px-10 md:py-12">
           <div className="absolute -right-10 -top-32 h-80 w-80 rounded-full border border-white/10" />
           <div className="absolute -right-2 -top-20 h-60 w-60 rounded-full border border-white/10" />
           <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[2.4px] text-[#e3c38e]">
+              <p className="text-[10px] font-bold uppercase tracking-[2.4px] text-[#FEFFC9]">
                 Your HomeValue
               </p>
               <h1 className="mt-3 font-display text-4xl font-medium md:text-5xl">
@@ -105,11 +105,11 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
               key={stat.label}
               className="flex items-center gap-4 rounded-2xl border border-[#e9ebe5] bg-white p-5"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf1eb] text-[#193c32]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FEFFC9] text-[#0F3D3A]">
                 {stat.icon}
               </span>
               <div>
-                <p className="font-display text-2xl text-[#193c32]">{stat.value}</p>
+                <p className="font-display text-2xl text-[#0F3D3A]">{stat.value}</p>
                 <p className="mt-0.5 text-xs text-[#89938c]">{stat.label}</p>
               </div>
             </div>
@@ -121,17 +121,17 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
             <section id="saved" className="scroll-mt-24">
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#b18b52]">
+                  <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#0F3D3A]">
                     Your shortlist
                   </p>
-                  <h2 className="mt-2 font-display text-3xl text-[#193c32]">
+                  <h2 className="mt-2 font-display text-3xl text-[#0F3D3A]">
                     My Wishlist
                   </h2>
                 </div>
                 {savedListings.length > 0 && (
                   <Link
                     to="/#properties"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#193c32] hover:text-[#a17c46]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D3A] hover:text-[#0F3D3A]"
                   >
                     Explore more <ArrowRight size={14} />
                   </Link>
@@ -159,10 +159,10 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
                 </div>
               ) : (
                 <div className="mt-5 rounded-3xl border border-dashed border-[#d8dfd7] bg-white px-6 py-12 text-center">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#edf1eb] text-[#193c32]">
+                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FEFFC9] text-[#0F3D3A]">
                     <Heart size={23} />
                   </span>
-                  <h3 className="mt-4 font-display text-2xl text-[#193c32]">
+                  <h3 className="mt-4 font-display text-2xl text-[#0F3D3A]">
                     Your next favourite is out there
                   </h3>
                   <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#89938c]">
@@ -171,7 +171,7 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
                   </p>
                   <Link
                     to="/#properties"
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#193c32] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#285447]"
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0F3D3A] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#1A504A]"
                   >
                     Explore properties <ArrowRight size={15} />
                   </Link>
@@ -182,10 +182,10 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
             <section aria-labelledby="recent-heading">
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#b18b52]">
+                  <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#0F3D3A]">
                     Pick up where you left off
                   </p>
-                  <h2 id="recent-heading" className="mt-2 font-display text-3xl text-[#193c32]">
+                  <h2 id="recent-heading" className="mt-2 font-display text-3xl text-[#0F3D3A]">
                     Recently viewed
                   </h2>
                 </div>
@@ -210,14 +210,14 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
               className="scroll-mt-24 rounded-2xl border border-[#e9ebe5] bg-white p-5"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf1eb] text-[#193c32]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEFFC9] text-[#0F3D3A]">
                   <GitCompareArrows size={18} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#a17c46]">
+                  <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#0F3D3A]">
                     Side by side
                   </p>
-                  <h2 className="font-display text-xl text-[#193c32]">My Comparisons</h2>
+                  <h2 className="font-display text-xl text-[#0F3D3A]">My Comparisons</h2>
                 </div>
               </div>
               {selectedProperties.length ? (
@@ -232,7 +232,7 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
                       <div className="min-w-0">
                         <Link
                           to={`/properties/${property.id}`}
-                          className="block truncate text-xs font-semibold text-[#193c32] hover:text-[#a17c46]"
+                          className="block truncate text-xs font-semibold text-[#0F3D3A] hover:text-[#0F3D3A]"
                         >
                           {property.name}
                         </Link>
@@ -250,7 +250,7 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
               )}
               <Link
                 to="/compare"
-                className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[#193c32] hover:text-[#a17c46]"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[#0F3D3A] hover:text-[#0F3D3A]"
               >
                 Open comparison <ArrowRight size={14} />
               </Link>
@@ -261,14 +261,14 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
               className="scroll-mt-24 rounded-2xl border border-[#e9ebe5] bg-white p-5"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f7f1e7] text-[#a17c46]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEFFC9] text-[#0F3D3A]">
                   <Settings2 size={18} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#a17c46]">
+                  <p className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#0F3D3A]">
                     Account
                   </p>
-                  <h2 className="font-display text-xl text-[#193c32]">Account Settings</h2>
+                  <h2 className="font-display text-xl text-[#0F3D3A]">Account Settings</h2>
                 </div>
               </div>
               <dl className="mt-5 space-y-4">
@@ -294,7 +294,7 @@ function Dashboard({ savedProperties, onSave, recentViewed, selectedProperties }
                 </div>
               </dl>
               <p className="mt-5 flex items-start gap-2 border-t border-[#eff0eb] pt-4 text-[10px] leading-5 text-[#89938c]">
-                <Building2 size={14} className="mt-0.5 shrink-0 text-[#b18b52]" />
+                <Building2 size={14} className="mt-0.5 shrink-0 text-[#0F3D3A]" />
                 Demo profile stored in this browser only.
               </p>
             </section>
